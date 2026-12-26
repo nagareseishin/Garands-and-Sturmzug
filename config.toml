@@ -1,0 +1,164 @@
+name = "Garands and Sturmzug"
+
+[[options]]
+id = "garands"
+label = "Issue M1 Garands"
+type = "checkbox"
+default = true
+description = "Replace unscoped US Springfields on arrival. Sniper weapons keep their scopes."
+
+[[options]]
+id = "springfield"
+label = "Keep Springfield"
+type = "cycle"
+default = 2
+description = "Chance to keep a Springfield when the Garand option is enabled."
+options = [0, 2, 5, 10, 20, 50, 100]
+labels = ["0%", "2%", "5%", "10%", "20%", "50%", "100%"]
+
+[[options]]
+id = "sturmzug"
+label = "Sturmzug Truppen"
+type = "checkbox"
+default = true
+description = "Rearm Volksgrenadiers with 60% StG 44, 20% G43, 10% Kar98k, 5% MP40 and 5% MG42 before variants."
+
+[[options]]
+id = "walther"
+label = "Walther G41"
+type = "checkbox"
+default = true
+description = "Allow the G41(W) to replace a newly issued G43."
+
+[[options]]
+id = "g41_rate"
+label = "G41 share of G43s"
+type = "cycle"
+default = 10
+description = "Chance per new G43."
+options = [0, 5, 10, 15, 20, 25, 50, 75, 100]
+labels = ["0%", "5%", "10%", "15%", "20%", "25%", "50%", "75%", "100%"]
+
+[[options]]
+id = "g41_blade"
+label = "G41 bayonet"
+type = "checkbox"
+default = true
+description = "Fit the Walther with a bayonet."
+
+[[options]]
+id = "m1_blade"
+label = "Garands with bayonet"
+type = "cycle"
+default = 20
+description = "Set to zero for no bayonets or 100% for all issued M1 rifles."
+options = [0, 2, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100]
+labels = ["0%", "2%", "5%", "10%", "15%", "20%", "25%", "30%", "40%", "50%", "60%", "70%", "75%", "80%", "90%", "100%"]
+
+[[options]]
+id = "knife"
+label = "Stack with knife"
+type = "checkbox"
+default = true
+description = "Allow the full bayonet bonus alongside a knife. Disable to use the knife alone when detected."
+
+[[options]]
+id = "blade_damage"
+label = "Bayonet HTH bonus"
+type = "cycle"
+default = 15
+description = "Extra melee damage for a fixed bayonet."
+options = [0, 5, 10, 15, 20, 25]
+labels = ["Off", "+5", "+10", "+15", "+20", "+25"]
+
+[[options]]
+id = "handling"
+label = "Bayonet handling"
+type = "checkbox"
+default = true
+description = "A fixed blade costs 4% relative hit chance and reduces recoil by about 8%."
+
+[[options]]
+id = "fg42"
+label = "FG 42 automatic bursts"
+type = "checkbox"
+default = true
+description = "Use two or three rounds per burst with full rifle damage."
+
+[[options]]
+id = "t20"
+label = "T20 automatic bursts"
+type = "checkbox"
+default = true
+description = "Use two or three rounds per burst with full rifle damage."
+
+[[options]]
+id = "return_fire"
+label = "Pinned return fire"
+type = "checkbox"
+default = true
+description = "Pinned soldiers may fire from cover. Morale controls willingness and accuracy."
+
+[[options]]
+id = "exposure"
+label = "Exposure while firing"
+type = "checkbox"
+default = true
+description = "Firing from suppression adds 8 percentage points to incoming small-arms hit chance for 1.2 seconds."
+
+[[options]]
+id = "shrapnel"
+label = "Shrapnel"
+type = "checkbox"
+default = true
+description = "Add fragments to explosions. Cover counts 2.5 times. Turn off to restore normal blast and fragment damage."
+
+[[options]]
+id = "eggs"
+label = "Eihandgranate 39"
+type = "checkbox"
+default = true
+description = "Enable new German egg grenades with a defensive sleeve. Already collected grenades remain usable."
+
+[[options]]
+id = "german_frag"
+label = "German squad frag"
+type = "cycle"
+default = 1
+options = [0, 1, 2]
+labels = ["Stielhandgranate", "Eihandgranate / sleeve", "Mixed / 50%"]
+description = "Choose the regular frag thrown by German troops on your side. US troops use the Mk 2."
+
+[[options]]
+id = "enemy_eggs"
+label = "German enemy egg grenades"
+type = "cycle"
+default = 50
+options = [0, 25, 50, 75, 100]
+labels = ["Never", "25%", "50%", "75%", "Always"]
+description = "Chance for each enemy German frag thrown or dropped to be a sleeved Eihandgranate."
+
+[[options]]
+id = "egg_loot"
+label = "Eihandgranate drops"
+type = "checkbox"
+default = true
+description = "Allow German frag drops to contain sleeved grenades. Pick one up and use the normal frag command."
+
+[[options]]
+id = "us_frag"
+label = "US squad frag"
+type = "cycle"
+default = 0
+options = [0, 1]
+labels = ["Mk 2 / fragmentation", "Mk 3 / offensive HE"]
+description = "Mk 3 has a stronger blast, fewer fragments and a shorter throw. Applies to US troops on either side."
+
+[[options]]
+id = "kugel_rate"
+label = "Volkssturm Kugelhandgranate"
+type = "cycle"
+default = 5
+options = [0, 2, 5, 10, 20, 50, 100]
+labels = ["Never", "2%", "5%", "10%", "20%", "50%", "Always"]
+description = "Chance to issue one short-range defensive grenade at spawn. It is thrown first and can drop as loot."

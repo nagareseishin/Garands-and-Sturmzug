@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "garands_and_sturmzug",
+  "name": "Garands and Sturmzug",
+  "version": "1.0.1",
+  "game_version": ">=1.0",
+  "min_qm": "3.2.0",
+  "authors": [
+    "Nagare"
+  ],
+  "category": "Gameplay",
+  "description": "Garand and Sturmzug loadouts, G41(W), bayonets, automatic bursts, pinned fire, optional shrapnel and sleeved Eihandgranaten.",
+  "qm_features": [
+    "events",
+    "soldier_events",
+    "combat_events",
+    "damage_hook",
+    "ai_hook",
+    "particles",
+    "ordnance"
+  ],
+  "load_priority": 38,
+  "relationships": {
+    "load_after": [
+      "german-side",
+      "buff_german_side"
+    ],
+    "load_before": [
+      "mud_and_gore"
+    ]
+  },
+  "coop": "both",
+  "entry_patch": "qm.toml",
+  "homepage": "https://github.com/nagareseishin/Garands-and-Sturmzug",
+  "update_keys": [
+    "GitHub:nagareseishin/Garands-and-Sturmzug#GarandsandSturmzug.zip"
+  ]
+}

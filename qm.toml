@@ -1,0 +1,53 @@
+[manifest]
+version = "1.0.1"
+priority = 38
+
+[publish]
+repository = "nagareseishin/Garands-and-Sturmzug"
+asset = "GarandsandSturmzug.zip"
+summary = "Garand and Sturmzug loadouts, G41(W), bayonets, automatic bursts, pinned fire, optional shrapnel and sleeved Eihandgranaten."
+image = "preview.png"
+
+[[patches]]
+[patches.module]
+id = "garands_and_sturmzug:module"
+source = "arsenal.lua"
+name = "includes/garands_and_sturmzug"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "garands_and_sturmzug:fragments"
+source = "fragmentation.lua"
+name = "includes/gs_fragments"
+before = "main.lua"
+
+[[patches]]
+[patches.copy]
+id = "garands_and_sturmzug:load"
+target = "main.lua"
+position = "append"
+payload = """
+GarandsAndSturmzug = require("includes/garands_and_sturmzug")
+GarandsAndSturmzug.fragments = require("includes/gs_fragments")
+"""
+
+# Adjust the final small-arms roll. Keep the original comparison intact for QM.
+[[patches]]
+[patches.regex]
+id = "garands_and_sturmzug:chance"
+target = "includes/urb_engine.lua"
+pattern = '(\n[ \t]*)((?:if\(__qm_wk_fires\(player\.deployedTroops\[idz\],\s*player\.deployedTroops\[tgt\]\)\) then else)?if\(dicez < baseBonus\) then)'
+position = "at"
+payload = '${1}if GarandsAndSturmzug then baseBonus = GarandsAndSturmzug.accuracy(player.deployedTroops[idz], player.deployedTroops[tgt], baseBonus) end${1}${2}'
+times = 1
+
+# Limit FG 42 and T20 bursts after the game's bonus roll.
+[[patches]]
+[patches.regex]
+id = "garands_and_sturmzug:bursts"
+target = "includes/ai.lua"
+pattern = '(if\s*\(\s*dude\.burstBonus\s*(?:>|~=)\s*0\s*\)\s*then(?:[^\r\n]*\r?\n){1,12}?[ \t]*end\b)'
+position = "at"
+payload = '${1} if GarandsAndSturmzug then GarandsAndSturmzug.burst(dude) end'
+times = 1
