@@ -1,11 +1,11 @@
 [manifest]
-version = "1.0.1"
+version = "1.8.3"
 priority = 38
 
 [publish]
 repository = "nagareseishin/Garands-and-Sturmzug"
 asset = "GarandsandSturmzug.zip"
-summary = "Garand and Sturmzug loadouts, G41(W), bayonets, automatic bursts, pinned fire, optional shrapnel and sleeved Eihandgranaten."
+summary = "A gameplay overhaul for vanilla and German Side. Adds new units and vehicles, including the Jagdpanzer IV, plus weapon customization, field command, shared progression and campaign options."
 image = "preview.png"
 
 [[patches]]
